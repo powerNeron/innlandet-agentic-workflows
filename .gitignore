@@ -48,3 +48,7 @@ tmp/
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local official assignment originals (not part of the public submission)
+/docs/official-assignment-user-supplied.md
+/final_exam/project_KIUA_2003.pdf

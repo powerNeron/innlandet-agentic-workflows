@@ -3,6 +3,12 @@
 Application baseline: 0562661, branch exam/final.
 Application functionality is frozen by the project owner.
 
+Publication preparation (30 November 2026): `exam/final` remains the preparation
+branch; `main` is the intended final public branch after a separately authorized
+fast-forward. Final branch publication and the exam tag remain pending. The
+student-maintained academic paper is outside this documentation cleanup; the
+remaining-deliverables checklist below records the 27 November handoff.
+
 ## Verified evidence
 
 - 899/899 offline regression tests.
@@ -60,7 +66,8 @@ Its dated readiness statements are not the current technical status.
 not the scientific white paper, a grade, or an independent publication approval.
 Historical logs and previous candidate manifests remain historical evidence.
 
-The authority is the complete five-page [official assignment](project_KIUA_2003.pdf),
+The authority is the complete five-page official assignment (`project_KIUA_2003.pdf`,
+retained locally and excluded from Git tracking),
 SHA-256 `4c41b5078656301d3c3aab9893299692fe65337b5261409b7d1c063f1d0fe6e5`.
 The existing [requirements register](requirements.csv) contains 105 requirements;
 its older evaluation references do not establish acceptance of today's code.

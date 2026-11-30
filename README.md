@@ -2,19 +2,25 @@
 
 ## Final examination - Start here
 
-Aisha Agent is an independent student prototype for Hamar,
+Aisha Agent is the final application: an independent student prototype for Hamar,
 Elverum and Gjovik.
 
-Application baseline: `0562661`.
-Submission branch: `exam/final`.
+Evaluated application baseline for the academic paper and evidence: `0562661`.
+Preparation branch: `exam/final`.
+Intended final public branch: `main`, pending a separately authorized fast-forward.
+At this preparation stage, `main` still holds the Compulsory 2 baseline (`7a953ff`).
+Final publication to `main` and creation/publication of an exam tag remain pending.
 
 ### Examination documents
 
-- [Official assignment](final_exam/project_KIUA_2003.pdf)
 - [Requirements register](final_exam/requirements.csv)
 - [Technical readiness](final_exam/READINESS.md)
 - [Development history](final_exam/CHANGELOG.md)
 - [White paper outline](final_exam/report_outline.csv)
+
+Official assignment originals remain available locally and are excluded from Git
+tracking. Historical filenames and hashes are retained as source provenance.
+The students maintain their academic white paper separately.
 
 ### Complete report evidence
 
@@ -49,25 +55,73 @@ Submission branch: `exam/final`.
 Synthetic experiments do not establish live model accuracy,
 semantic truth or complete municipal coverage.
 
+### Resource controls and limitations
+
+The controlled workflow shares per-run reservations across initial generation
+and bounded correction. Defaults are 1,400 reserved output tokens, 64,000 UTF-8
+prompt bytes, at most two generation calls and a 90-second monotonic deadline;
+individual interfaces may use tighter limits. Generation and cleanup share a
+four-worker bound per process. Budget, deadline and revocation checks can stop
+further work and result publication. Reserved maxima are not measured token
+expenditure, total input/output usage or a monetary cost guarantee.
+
+Caller abandonment and web reset do not fully cancel running work or remote
+inference. Synchronous loading, verification and serialization are not forcibly
+preempted. Exact excerpt matching is not semantic verification; completed human
+usability studies and comprehensive safety certification are not established.
+External providers require explicit authorization and may incur charges; live
+OpenAI parity and independent verification of native OpenAI citations remain
+limitations. See the [documented run controls](#final-exam-run-controls-and-synthetic-scientific-evaluation)
+for configuration and residual limits.
+
 ### Run Aisha
 
-With dependencies installed and Ollama running:
+Run from the repository root with Python 3.12 or 3.13. For live municipal research,
+install [the search dependencies](requirements-search.txt) in the selected Python
+environment and run Ollama with the installed `llama3.2:3b` model:
 
-    python -B -X utf8 -m hamar_agent.web --enable-live-research --model llama3.2:3b --port 8765
+```powershell
+python -B -X utf8 -m hamar_agent.web --enable-live-research --model llama3.2:3b --port 8765
+```
 
 Open http://127.0.0.1:8765/.
 
 Live research requires valid permissions and configuration.
 Do not submit personal data.
 
+An offline demonstration needs no external packages, model or assignment files:
+
+```powershell
+python -B -X utf8 -m hamar_agent.web --demo --provider mock --port 8765
+```
+
+Use one server on the selected port at a time. Optional external-provider setup
+is documented in [AI provider configuration](docs/provider-configuration.md).
+
 ### Reproduce the evaluation
 
-    python -B -X utf8 -m hamar_agent --fixture fixtures/water-synthetic.json
-    python -B -X utf8 -m eval.evaluate_verification --final-exam --output output/NEW-campaign
+The normal synthetic workflow and final deterministic campaign need only Python;
+they make no live provider calls and do not require either assignment original.
 
-Choose a new output directory for each evaluation.
+```powershell
+python -B -X utf8 -m hamar_agent --fixture fixtures/water-synthetic.json
+python -B -X utf8 -m eval.evaluate_verification --final-exam --output output/NEW-campaign
+```
 
-Earlier development records below are retained for provenance.
+Choose a new project-local output directory for each evaluation. Preserve
+`output/rapport_resultater_0562661/` as the evidence for the evaluated baseline.
+
+The separate offline delivery check in `harness.research_eval` still requires the
+local original assignment PDF and cannot complete from a public clone alone.
+Historical results generators also retain documentary assignment references;
+do not regenerate or overwrite historical evidence to remove those references.
+
+### Historical development records
+
+The sections below preserve earlier implementation states, test results, branch
+policies and pending-work statements. Read their "current" and "latest" wording
+in its recorded development context. The final layout, evaluated baseline and
+execution instructions above take precedence over superseded descriptions.
 
 ---
 
@@ -1073,11 +1127,11 @@ The recorded performance series completed 14 of 20 planned calls before a therma
 
 ## Known limitations and academic context
 
-Students write their academic reports separately. Main provides the software, reproducibility instructions and retained non-Markdown evidence; the archive preserves historical documentation and the complete evidence package. The [official Compulsory 2 assignment](docs/official-assignment-user-supplied.md), [requirements matrix](docs/assignment-requirements-matrix.md) and [historical final-exam readiness evidence](https://github.com/powerNeron/innlandet-agentic-workflows/blob/dad5024fda555113ab65233b1d2abdd9c34f09cf/resultat/english/13_final_exam_readiness.md) remain available for assessment.
+Students write their academic reports separately. Main provides the software, reproducibility instructions and retained non-Markdown evidence; the archive preserves historical documentation and the complete evidence package. The official Compulsory 2 assignment is retained locally; the [requirements matrix](docs/assignment-requirements-matrix.md) and [historical final-exam readiness evidence](https://github.com/powerNeron/innlandet-agentic-workflows/blob/dad5024fda555113ab65233b1d2abdd9c34f09cf/resultat/english/13_final_exam_readiness.md) remain available for assessment.
 
 The [meeting register](https://github.com/powerNeron/innlandet-agentic-workflows/blob/dad5024fda555113ab65233b1d2abdd9c34f09cf/docs/meetings/meeting-register-2026-10.md) records the students' supplied dates and limited agenda information. It does not certify formal minutes or resolve all meeting-evidence requirements. Report formatting and page limits, submission/demonstration dates, a dated milestone plan, complete final-exam requirements, historical HTML/privacy compliance and lawful source reproduction after approval expiry remain matters for student review. Historical assessments remain unchanged and may describe earlier states.
 
-Current limitations include a small reviewed source collection, extractive rather than semantic verification, no completed human usability study, local model availability/cold-start constraints, and no demonstrated global computation kill switch or aggregate token/cost enforcement. Some experimental controls exist only in the evaluation tools. Preserve those distinctions for the final white paper and demonstration.
+Historical limitations included the absence of shared run controls. The application now implements the [per-run reservations, deadline and worker controls](#final-exam-run-controls-and-synthetic-scientific-evaluation) described above. These do not establish a global cancellation mechanism or measured aggregate token/cost enforcement. Limited source coverage, extractive rather than semantic verification, no completed human usability study and local model availability/cold-start constraints remain limitations.
 
 The repository, code and documentation were assisted by OpenAI Codex under student direction. Students retain responsibility for design, review, interpretation and submitted claims. Do not fabricate prompt history, meetings, survey responses, dates or verification outcomes. Cleaning documentation does not resolve academic requirements or grant permission to publish or merge.
 

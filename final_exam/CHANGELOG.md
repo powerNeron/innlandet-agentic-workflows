@@ -1065,3 +1065,13 @@ PowerShell command at a time for the ordinary PyCharm terminal.
 - Requirements and report planning updated.
 - Final paper, authentic appendices and submission remain pending.
 - No application code changed during this documentation handoff.
+
+
+## 2026-11-30 - Final publication documentation preparation
+
+- Sanitized owner instruction: prepare the final application documentation on exam/final for a separately authorized fast-forward to main; preserve the evaluated 0562661 baseline, evidence, student paper, local assignment originals and existing staged untracking. No Git publication operations or application/test changes are authorized.
+- README now identifies Aisha Agent as the final application, exam/final as preparation and main as the intended final public branch, with publication and exam tag still pending. Earlier status and branch-policy descriptions are explicitly historical. Current per-run reservations, deadlines and worker limits are distinguished from measured token/cost usage, full cancellation, semantic truth and comprehensive safety certification.
+- Removed four Markdown links to the untracked assignment originals across README, the historical Compulsory 2 matrix and READINESS. Source identities, assignment hashes, historical audit records, CSV requirements, logs, numerical findings and reproducibility evidence remain intact. Added only two exact root-relative assignment paths to .gitignore; originals remain on disk.
+- Dependency inspection: harness/research_eval.py offline delivery still requires the local assignment PDF and therefore needs that original outside a public clone. resultat/build_package.py contains documentary authority/generated-link text, not an assignment-file reader. The normal application and final synthetic campaign do not require either original. No historical generator or evidence-writing campaign was run.
+- Lightweight validation: web/evaluation CLI help and normal synthetic workflow passed; synthetic output had two exact supported claims and no findings. Public-target checks found no missing local Markdown links across tracked Markdown; all 19 consolidated manifest file hashes matched. Application, test and fixture content matches 0562661; documentation diff checks passed. Historical evaluation findings were not rerun or revised.
+- Acceptance boundary: only documentation/.gitignore edits, existing staged removals preserved, no student-paper or historical-evidence edits. Independent read-only review of this uncommitted patch remains provisional; final acceptance and all publication actions belong to the human owner.

@@ -1,6 +1,11 @@
-# Compulsory 2 requirements and current readiness
+# Compulsory 2 requirements and historical readiness
 
-Authority: [the official assignment supplied by the students](official-assignment-user-supplied.md), Abstract and Sections 1-2. This matrix was corrected on 2026-10-26 using the latest read-only offline audit. It distinguishes current software verification from historical measurements and from the students' separately maintained report. Neither this matrix nor a test pass awards a course grade.
+Authority: the official assignment supplied by the students (`official-assignment-user-supplied.md`, retained locally and excluded from Git tracking), Abstract and Sections 1-2. This matrix was corrected on 2026-10-26 using the latest read-only offline audit. It distinguishes current software verification from historical measurements and from the students' separately maintained report. Neither this matrix nor a test pass awards a course grade.
+
+This is the historical Compulsory 2 audit. Its current-state wording and later
+requirements gaps describe that audit, before the complete Final Exam assignment
+and per-run controls were available. For the final application baseline and
+evidence, use the [README](../README.md) and [Final Exam handoff](../final_exam/READINESS.md).
 
 - **PASS**: the stated technical requirement or documented fact was verified within the audit scope.
 - **PARTIAL**: supporting material exists, but content, scope or student review remains incomplete or unverified. A separate report is not a failure merely because it is absent from GitHub.
