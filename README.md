@@ -859,26 +859,6 @@ The local branch `archive/exam-documentation-2026` preserves the pre-cleanup doc
 
 The manifest-covered `resultat/` Markdown, nine meeting/decision documents, authentic prompt records and retired technical guides remain in the archive. Main retains the ten current Markdown guides and the unchanged non-Markdown application/evidence files. Documentation cleanup does not imply final-exam readiness. GitHub visibility applies to the entire repository, including every pushed branch: an archive branch in a public repository is not private. Verify access and obtain explicit approval before synchronizing either branch; use an approved private remote or private offline transfer if confidentiality is required.
 
-## User Interface Screenshots
-
-The screenshots below show the Aisha Agent application running locally.
-
-### Homepage and Search Interface
-
-![Aisha Agent Homepage](comp2/appendices/UI/UI_.png)
-
-### AI Response with Source Verification
-
-![Aisha Agent Verified Answer](comp2/appendices/UI/UI_2.png)
-
-The second screenshot shows a source-checked response generated
-by the local Ollama llama3.2:3b model. The interface displays
-the exact source quotation and a link to the official Hamar
-municipality website.
-
-Source quotation verification does not guarantee factual accuracy
-or that the information is up to date.
-
 ## Final Exam run controls and synthetic scientific evaluation
 
 The application now reserves a shared **generated/output-token allowance** before
