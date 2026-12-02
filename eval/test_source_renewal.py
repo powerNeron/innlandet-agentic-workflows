@@ -132,7 +132,8 @@ class SourceRenewalTests(unittest.TestCase):
         for doc in old_catalog["documents"]:
             doc["approval_expires"] = "2026-11-27"
         self.assertEqual(old_catalog, self.get(self.catalog))
-        self.assertEqual(len(load_catalog(self.catalog, load_approvals(self.approvals)).documents), 2)
+        with runtime_date(NOW.date().isoformat()):
+            self.assertEqual(len(load_catalog(self.catalog, load_approvals(self.approvals)).documents), 2)
 
     def test_preparation_never_fabricates_reviews(self):
         draft = renewal.prepare_review(self.owner, self.approvals, self.selection, self.catalog, now=NOW)
@@ -244,10 +245,12 @@ class SourceRenewalTests(unittest.TestCase):
         values = self.get(self.catalog)
         for row in values["documents"]: row["approval_expires"] = "2026-10-26"
         self.put(self.catalog, values)
-        with self.assertRaises(ValueError): load_approvals(self.approvals)
+        with runtime_date(NOW.date().isoformat()):
+            with self.assertRaises(ValueError): load_approvals(self.approvals)
         self.make_reviews()
         self.assertEqual(self.activate()["activation"], "activated")
-        self.assertEqual(len(load_approvals(self.approvals)), 2)
+        with runtime_date(NOW.date().isoformat()):
+            self.assertEqual(len(load_approvals(self.approvals)), 2)
 
     def test_replay_after_success_is_refused(self):
         self.activate(); after = self.bytes()
@@ -361,7 +364,8 @@ class SourceRenewalTests(unittest.TestCase):
                 self.assertEqual(main(["activate", *common, "--reviews", str(self.reviews),
                                        "--transaction-dir", str(self.transaction), "--confirm", "renew 2026-11-27",
                                        "--application-stopped"]), 0)
-        self.assertEqual(len(load_approvals(self.approvals)), 2)
+        with runtime_date(NOW.date().isoformat()):
+            self.assertEqual(len(load_approvals(self.approvals)), 2)
 
     def test_cli_prepare_and_check_have_no_activation_side_effects(self):
         draft = self.root / "draft.json"

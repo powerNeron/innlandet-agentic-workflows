@@ -2097,7 +2097,21 @@ class DDGSIntegrationTests(unittest.TestCase):
         constructor.return_value.text.return_value=rows
         with (patch.dict(sys.modules,{'ddgs':SimpleNamespace(DDGS=constructor)}),
                 patch.object(sys,'stdin',stdin),patch.object(sys,'stdout',stdout),patch('logging.disable')):
-            code=_ddgs_worker()
+            if sys.platform == "win32":
+                code = _ddgs_worker()
+            else:
+                import resource
+                from unittest.mock import call
+
+                # The worker runs inside the test runner in this fixture.
+                with patch.object(resource, "setrlimit") as set_limit:
+                    code = _ddgs_worker()
+
+                memory_limit = 256 * 1024 * 1024
+                self.assertEqual(set_limit.call_args_list, [
+                    call(resource.RLIMIT_AS, (memory_limit, memory_limit)),
+                    call(resource.RLIMIT_CPU, (15, 15)),
+                ])
         return code,stdout.buffer.getvalue(),constructor
 
     def test_installed_ddgs_captcha_or_changed_html_is_provider_failure_not_source_absence(self):
